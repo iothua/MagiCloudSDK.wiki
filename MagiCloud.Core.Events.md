@@ -15,7 +15,7 @@ ExecutionPriority是事件的优先级，在事件集合中，优先级最高的
 Handlers文件夹中的提供了事件参数的**结构信息**类，其中包括int、float、GmaeObject、Ray、以及事件优先级参数，用于存储事件的相关信息。
 
 ## FloatHandler
-存储float参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储float参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
 public ExecutionPriority Priority { get; private set; }
@@ -29,7 +29,7 @@ public FloatHandler(ExecutionPriority priority, Action<float> action)
 ```
 
 ## GameIntHandler
-存储Game参数和Int参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储Game参数和Int参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 一般int参数是手（输入端MInputHand）的编号。
 
 ```cs
@@ -44,7 +44,7 @@ public GameIntHandler(ExecutionPriority priority, Action<GameObject, int> action
 ```
 
 ## IntFloatHandler
-存储int和float两个参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储int和float两个参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
 public ExecutionPriority Priority { get; private set; }
@@ -58,7 +58,7 @@ public IntFloatHandler(ExecutionPriority priority, Action<int,float> action)
 ```
 
 ## IntHandler
-存储int参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储int参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
 public ExecutionPriority Priority { get; private set; }
@@ -72,7 +72,7 @@ public IntHandler(ExecutionPriority priority, Action<int> action)
 ```
 
 ## NoneHandler
-无参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+无参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
 public ExecutionPriority Priority { get; private set; }
@@ -86,7 +86,7 @@ public NoneHandler(ExecutionPriority priority, Action action)
 ```
 
 ## RaycastHitHandler
-存储RaycastHit参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储RaycastHit参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```
 public ExecutionPriority Priority { get; set; }
@@ -100,7 +100,7 @@ public RaycastHitHandler(ExecutionPriority priority, Action<RaycastHit, int> act
 ```
 
 ## RayHandler
-存储Ray参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储Ray参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
 public ExecutionPriority Priority { get; private set; }
@@ -114,7 +114,7 @@ public RayHandler(ExecutionPriority priority, Action<Ray, int> action)
 ```
 
 ## RaysHandler
-存储两个Ray参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储两个Ray参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 一般用于输入端发射线，在内部框架中，根据输入端（MInputHand）的光标和屏幕坐标，UI相机与物体相机需各自发出射线，用于满足KGUI和Object的两个操作。
 
 ```cs
@@ -129,7 +129,7 @@ public RaysHandler(ExecutionPriority priority, Action<Ray, Ray, int> action)
 ```
 
 ## Vector3Handler
-存储Vector3参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+存储Vector3参数的结构类。[ExecutionPriority](#executionpriority)是事件的优先级枚举。
 
 ```cs
  public ExecutionPriority Priority { get; private set; }
