@@ -1,4 +1,152 @@
-@toc
+# MagiCloud.Core.Events
+
+
+
+# ExecutionPriority
+
+ExecutionPriority是事件的优先级，在事件集合中，优先级最高的先执行。执行顺序的值是从小到大。
+
+## Highest-最高
+## High -高
+## Mid-中等
+## Low-低
+## Lowest-最低
+
+一般Highest枚举与High是框架事件所用枚举值，在使用框架中，注册事件的优先级应在Mid枚举后，Mid枚举值也是默认值。
+
+# Handlers
+
+Handlers文件夹中的提供了事件参数的**结构信息**类，其中包括int、float、GmaeObject、Ray、以及事件优先级参数，用于存储事件的相关信息。
+
+## FloatHandler
+存储float参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<float> Action { get; private set; }
+
+public FloatHandler(ExecutionPriority priority, Action<float> action)
+{
+    this.Priority = priority;
+    this.Action = action;
+}
+```
+
+## GameIntHandler
+存储Game参数和Int参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+一般int参数是手（输入端MInputHand）的编号。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<GameObject, int> Action { get; private set; }
+
+public GameIntHandler(ExecutionPriority priority, Action<GameObject, int> action)
+{
+    Priority = priority;
+    this.Action = action;
+}
+```
+
+## IntFloatHandler
+存储int和float两个参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<int,float> Action { get; private set; }
+
+public IntFloatHandler(ExecutionPriority priority, Action<int,float> action)
+{
+    this.Priority = priority;
+    this.Action = action;
+}
+```
+
+## IntHandler
+存储int参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<int> Action { get; private set; }
+
+public IntHandler(ExecutionPriority priority, Action<int> action)
+{
+  this.Priority = priority;
+  this.Action = action;
+}
+```
+
+## NoneHandler
+无参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action Action { get; private set; }
+
+public NoneHandler(ExecutionPriority priority, Action action)
+{
+    this.Priority = priority;
+    this.Action = action;
+}
+```
+
+## RaycastHitHandler
+存储RaycastHit参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```
+public ExecutionPriority Priority { get; set; }
+public Action<RaycastHit, int> Action { get; set; }
+
+public RaycastHitHandler(ExecutionPriority priority, Action<RaycastHit, int> action)
+{
+    this.Priority = priority;
+    this.Action = action;
+}
+```
+
+## RayHandler
+存储Ray参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<Ray, int> Action { get; private set; }
+
+public RayHandler(ExecutionPriority priority, Action<Ray, int> action)
+{
+    Priority = priority;
+    this.Action = action;
+}
+```
+
+## RaysHandler
+存储两个Ray参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+一般用于输入端发射线，在内部框架中，根据输入端（MInputHand）的光标和屏幕坐标，UI相机与物体相机需各自发出射线，用于满足KGUI和Object的两个操作。
+
+```cs
+public ExecutionPriority Priority { get; private set; }
+public Action<Ray, Ray,int> Action { get; private set; }
+
+public RaysHandler(ExecutionPriority priority, Action<Ray, Ray, int> action)
+{
+    Priority = priority;
+    this.Action = action;
+}
+```
+
+## Vector3Handler
+存储Vector3参数的结构类。[ExecutionPriority](executionpriority#executionpriority)是事件的优先级枚举。
+
+```cs
+ public ExecutionPriority Priority { get; private set; }
+public Action<Vector3> Action { get; private set; }
+
+public Vector3Handler(ExecutionPriority priority, Action<Vector3> action)
+{
+    this.Priority = priority;
+    this.Action = action;
+}
+```
+
+
 
 # Events基础
 
@@ -25,40 +173,41 @@
 # Events静态
 Events静态事件是根据对Events基础类，进行了静态封装，从而提供外部使用。静态方法也是与Events基础方法进行绑定的。每一个事件都有`AddListener()`、`IsHandler()`、`RemoveListener()`、`RemoveListenerAll()`、`SendListener()`等方法。命名空间为**++MagiCloud.Core.Events++**。
 ## EventHandGrip
-该事件提供了对[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)按下处理，当每一个外部输入设备执行按下操作时（比如鼠标光标左键执行按下操作时），会发送此事件。
+该事件提供了对[MInputHand](magicloud-core-minput#minputhand)按下处理，当每一个外部输入设备执行按下操作时（比如鼠标光标左键执行按下操作时），会发送此事件。
 注册：`EventHandGrip.AddListener(OnButtonPressed, ExecutionPriority.High);`
 移除：`EventHandGrip.RemoveListener(OnButtonPressed);`
 ## EventHandIdle
-该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)松开处理，每一个外部输入设备执行从按下操作松开时，会触发此事件（类似鼠标左键按下，抬起时，会触发此事件）。
+该事件提供了[MInputHand](magicloud-core-minput#minputhand)松开处理，每一个外部输入设备执行从按下操作松开时，会触发此事件（类似鼠标左键按下，抬起时，会触发此事件）。
+
 注册：`EventHandIdle.AddListener(OnButtonRelease, ExecutionPriority.High);`
 移除：`EventHandIdle.RemoveListener(OnButtonRelease);`
 ## EventHandRay
-该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)根据该输入端的屏幕坐标以及物体相机，发射一条物体射线。
+该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据该输入端的屏幕坐标以及物体相机，发射一条物体射线。
 注册：`EventHandRay.AddListener(onRay);`
 移除：`EventHandRay.RemoveListener(onRay);`
 ## EventHandRays
-该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)根据绑定的输入端的屏幕坐标和两个相机，发射两条射线，从而通知此事件。一般这两条射线一条是UI、另一条是物体射线。
+该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据绑定的输入端的屏幕坐标和两个相机，发射两条射线，从而通知此事件。一般这两条射线一条是UI、另一条是物体射线。
 注册：`EventHandRays.AddListener(OnRays);`
 移除：`EventHandRays.RemoveListener(OnRays);`
 ## EventHandStart
-该事件提供了当[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)启动时，会触发此事件。
+该事件提供了当[MInputHand](magicloud-core-minput#minputhand)启动时，会触发此事件。
 注册：`EventHandStart.AddListener(onstart);`
 移除：`EventHandStart.RemoveListener(onstart);`
 ## EventHandStop
-该事件提供了当[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)关闭时，会触发此事件。
+该事件提供了当[MInputHand](magicloud-core-minput#minputhand)关闭时，会触发此事件。
 注册：`EventHandStop.AddListener(onstop);`
 移除：`EventHandStop.RemoveListener(onstop);`
 ## EventHandUIRay
-该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)根据输入端屏幕坐标以及UI相机，发射一条UI相机。
+该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据输入端屏幕坐标以及UI相机，发射一条UI相机。
 注册：`EventHandUIRay.AddListener(onRay);`
 移除：`EventHandUIRay.RemoveListener(onRay);`
 ## EventCameraRotate
-该事件提供了根据根据不同的平台，一个[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
+该事件提供了根据根据不同的平台，一个[MInputHand](magicloud-core-minput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
 比如（鼠标右键按住，进行移动，从而实现“**旋转**”这个动作），比如Kinect单手握拳，进行移动时，判定此动作属于“旋转”。以上这些判定会触发此事件。当然这需要在输入控制端中进行事件的发送。
 注册：`EventCameraRotate.AddListener(onrotate);`
 移除：`EventCameraRotate.RemoveListener(onrotate);`
 ## EventCameraZoom
-该事件提供了根据不同的平台，一个[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MInputHand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
+该事件提供了根据不同的平台，一个[MInputHand](magicloud-core-minput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
 比如（鼠标滚轮，从而实现“缩放”这个动作）、比如Kinect双手握拳，进行左右移动，判定此动作是否处于“缩放”操作，如果属于，则触发此“缩放”事件。
 注册：`EventCameraZoom.AddListener(onzoom);`
 移除：`EventCameraZoom.RemoveListener(onzoom);`
@@ -179,4 +328,6 @@ AddRayTargetExit(OnTargetExit);
 gameObject.RemoveRayTargetExit();
 gameObject.RemoveRayTargetExit(OnTargetExit);
 ```
+
+
 
