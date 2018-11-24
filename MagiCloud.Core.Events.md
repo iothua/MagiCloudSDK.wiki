@@ -1,7 +1,3 @@
-# MagiCloud.Core.Events
-
-
-
 # ExecutionPriority
 
 ExecutionPriority是事件的优先级，在事件集合中，优先级最高的先执行。执行顺序的值是从小到大。
