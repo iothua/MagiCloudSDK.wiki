@@ -1,5 +1,5 @@
 # 简介
-MFrameworkCore是根据作者根据多年的开发项目经验、结合Kinect的操作方式以及实际项目开发情况，随着现在VR设备、鼠标/触摸、android、Kinect等平台的频繁使用，在开发项目过程中，更多的希望开发一次项目，那么可以很方便的适配所有的平台，其中适配一般有输入端、UI、物体等，适合**++做实验类++**项目。
+MFrameworkCore是根据作者根据多年的开发项目经验、结合Kinect的操作方式以及实际项目开发情况，随着现在VR设备、鼠标/触摸、android、Kinect等平台的频繁使用，在开发项目过程中，更多的希望开发一次项目，那么可以很方便的适配所有的平台，其中适配一般有输入端、UI、物体等，适合**做实验类**项目。
 
 * * *
 
@@ -15,6 +15,7 @@ Operate是操作模块，根据输入端相关信息实例化MInputHand，根据
 ## [KGUI](magicloud-kgui#框架gui集成kgui)
 KGUI是基于UGUI中的Image、Canvas、BoxCollider碰撞体进行二次封装与扩展，形成一套适合作者项目开发的KGUI插件，它采用的是射线Ray和屏幕坐标的方式，开发出Button(按钮)、Backpack(背包)、Table(表格)、Scrollbar(滚动条)、ScrollView(滚动视图)、Toggle(开关)、Dropdown(下拉框)、Label(物体标签)等控件。
 ![Xnip2018-11-25_10-04-24]($resource/Xnip2018-11-25_10-04-24.jpg)
+
 ## [MBehaviour](magicloud-core-mbehaviour#mbehaviour时间轴)
 MBehaviour是根据在实际项目开发中，很多时候unity自带的Awake、OnEnable、Start等时间执行顺序，并不按照标准的进行，在有些时候会有些混乱，基于这个需求，框架提供MBehaviour时间轴模式，内部集成Awake、OnEnable、Start等初始化方法，保证所有物体之间的初始化方法，严格按照执行顺序进行。
 
