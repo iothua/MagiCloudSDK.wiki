@@ -2,8 +2,7 @@
 框架继承了实验开发中常用的功能，比如虚影、高亮、空间限制、物体旋转、物体抓取、物体标签、限制移动等等功能，这些功能都汇聚到FeaturesObjectController脚本中，只需要添加此脚本，即可进行相应的功能配置。
 
 # 功能控制端FeaturesObjectController
-
-![Xnip2018-11-25_10-10-56]($resource/Xnip2018-11-25_10-10-56.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/featureObjectController.jpg)
 
 # 仪器端EquipmentBase
 在Home中对框架的简介中，介绍过，该框架适合实验类项目。也就是大部分的交互提示是距离检测、碰撞、射线等等。Equipment是所有仪器的基类。它与[功能控制端FeaturesObjectController](#功能控制端featuresobjectcontroller)关联。
