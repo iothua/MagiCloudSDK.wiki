@@ -9,12 +9,14 @@ Events(事件)、Features(功能)、Interactive(距离交互)、Operates(操作)
 * * *
 
 ## [MInputHand](magicloud-core-minput#minputhand)
+MInputHand是针对输入端的控制端。
+
 ## [Operate](magicloud-operate#框架操作端)
 Operate是操作模块，根据输入端相关信息实例化MInputHand，根据MInputHand提供的相关数据状态、对物体、UI进行处理，并且发送出一些事件、以及提供一些外部的静态方法。
 
 ## [KGUI](magicloud-kgui#框架gui集成kgui)
 KGUI是基于UGUI中的Image、Canvas、BoxCollider碰撞体进行二次封装与扩展，形成一套适合作者项目开发的KGUI插件，它采用的是射线Ray和屏幕坐标的方式，开发出Button(按钮)、Backpack(背包)、Table(表格)、Scrollbar(滚动条)、ScrollView(滚动视图)、Toggle(开关)、Dropdown(下拉框)、Label(物体标签)等控件。
-![Xnip2018-11-25_10-04-24]($resource/Xnip2018-11-25_10-04-24.jpg)
+![KGUI控件](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/kgui_control.jpg)
 
 ## [MBehaviour](magicloud-core-mbehaviour#mbehaviour时间周期)
 MBehaviour是根据在实际项目开发中，很多时候unity自带的Awake、OnEnable、Start等时间执行顺序，并不按照标准的进行，在有些时候会有些混乱，基于这个需求，框架提供MBehaviour时间轴模式，内部集成Awake、OnEnable、Start等初始化方法，保证所有物体之间的初始化方法，严格按照执行顺序进行。
@@ -47,15 +49,15 @@ MBehaviourController.AddBehaviour(behaviour);
 Event相关事件是基于摄像机camera以及输入端坐标点在unity中发出一条射线，然后根据这条射线对unity中的gameObject进行相关的操作，在这个过程中延伸出很多事件，比如物体抓取、摄像机缩放、围绕物体旋转、物体的移动距离交互、物体的标签相关UI等。
 ##  [Features](magicloud-features#框架功能集成)
 Features模块基于项目开发中，一些常用的功能的集成端，比如物体之间交互虚影、高亮、标签、限制移动等功能，在框架中有一个功能控制端脚本，只需要在编辑器上配置好，即可方便使用。
-![Xnip2018-11-25_10-09-27]($resource/Xnip2018-11-25_10-09-27.jpg)
+![featureObjectController](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/featureObjectController.jpg)
 ##  [Interactive](magicloud-interactive#距离交互)
 Interactive模块是距离交互模块，物体与物体之间的距离检测，并且执行相应的通知。
-![Xnip2018-11-25_10-09-13]($resource/Xnip2018-11-25_10-09-13.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/distanceIntecation.jpg)
 针对仪器Equipment交互的距离检测InteractionEquipment是基于DistanceInteraction扩展而来。
-![Xnip2018-11-25_10-09-27]($resource/Xnip2018-11-25_10-09-27.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/interactionEquipment.jpg)
 ## [Equipment](magicloud-equipments#仪器端)
 Equipment模块，该框架适合实验类项目开发，每个实验器材其实都是一个仪器，仪器与仪器之间可进行交互处理，Equipment模块基于Interactive距离模块，进行衍生。集成了相关距离交互后的仪器信息通知、以及公用属性等。
-![035AD981-9C98-4DCE-90CB-3047F6E34456]($resource/035AD981-9C98-4DCE-90CB-3047F6E34456.png)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/equipmentBase.png)
 
 * * *
 
@@ -70,6 +72,6 @@ Equipment模块，该框架适合实验类项目开发，每个实验器材其�
 * * *
 
 如果我们开发一个项目，单纯的去用每一个平台最初的事件和相关方法的话，那么在兼容其他平台就会出现很多的问题。所以MFrameworkCore应运而生，MFrameworkCore提供一套属于自己的全部事件，所有的物体操作、摄像机操作、UI操作都基于它而来。 MFrameworkCore在去做兼容不同的平台做处理。从而保证项目在PC端测试开发后，只需要选择VR平台或者Kinect平台绑定相关的SDK事件，即可无缝衔接，最快速的去测试兼容。
-![Xnip2018-11-25_10-28-11]($resource/Xnip2018-11-25_10-28-11.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/%E7%BB%93%E6%9E%84%E5%9B%BE.jpg)
 # API
 
