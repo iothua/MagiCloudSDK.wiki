@@ -8,8 +8,9 @@ Events(事件)、Features(功能)、Interactive(距离交互)、Operates(操作)
 
 * * *
 
-## [MInputHand](magicloud-core-minput#minputhand)
-MInputHand是针对输入端的控制端。
+## [[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#MInputHand)]
+MInputHand是针对输入端的控制端每一个光标的关联，提供相关事件、属性、状态等。
+**注意：该MInputHand不是说每一个鼠标中的左键、右键、滚轮等三个键的状态。 而是对外部设备输入端中一个“光标”一个MInputHand。 这里的光标可以理解成以屏幕坐标点为基准，比如鼠标在unity中就只有一个屏幕坐标，那么他就代表着只有一个MInputHand。比如Kinect有两只手，每一手都有握拳-释放以及相应的屏幕坐标，那么它应该有两个MInputHand。andorid五个手指，每一个手指都有它的状态、屏幕坐标等。那么它就应该有5个MInputHand。**
 
 ## [Operate](magicloud-operate#框架操作端)
 Operate是操作模块，根据输入端相关信息实例化MInputHand，根据MInputHand提供的相关数据状态、对物体、UI进行处理，并且发送出一些事件、以及提供一些外部的静态方法。
