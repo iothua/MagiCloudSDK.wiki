@@ -12,10 +12,10 @@ EquipmentIntecation距离交互则是基于EquipmentBase类进行交互的。当
 
 * send与Receive状态两者之间进行交互。
 只有当抓取Send状态的物体时，才会与同TagID的距离状态为Receive的仪器进行交互。
-![distanceInteraction_receive]($resource/distanceInteraction_receive.jpg)
-![distanceInteraction_send]($resource/distanceInteraction_send.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/distanceInteraction_receive.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/distanceInteraction_send.jpg)
 配置距离交互的相关属性，在这里同时可注册相关的事件。
 
 * All状态只会与All状态交互，但是它不区分谁抓取，抓取两个物体中的任何一个，只要是在同一个TagID中，都会进行交互。
-![distance_all]($resource/distance_all.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/distance_all.jpg)
 
