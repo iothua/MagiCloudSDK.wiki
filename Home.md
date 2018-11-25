@@ -3,14 +3,6 @@
 =================
 
    * [简介](#简介)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#MInputHand">MInputHand</a>](#minputhand)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Operate">Operate</a>](#operate)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.KGUI">KGUI</a>](#kgui)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MBehaviour">MBehaviour</a>](#mbehaviour)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.Events#Events静态">Events</a>](#events)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features">Features</a>](#features)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Interactive">Interactives</a>](#interactives)
-      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features#仪器端equipmentbase">Equipment仪器</a>](#equipment仪器)
    * [框架思路介绍](#框架思路介绍)
    * [API](#api)
    * [API目录](#api目录)
