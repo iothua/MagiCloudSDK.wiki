@@ -26,8 +26,6 @@ Table of Contents
       * [IsPlaying属性](#isplaying属性)
       * [GetInputHand方法](#getinputhand方法)
 
-Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
-
 # MInputHandStatus
 
 * Idle-释放
