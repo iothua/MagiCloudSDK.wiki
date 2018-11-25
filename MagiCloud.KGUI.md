@@ -9,16 +9,17 @@ KGUI使用需要满足以下几个条件：
 只需要给Canvas绑定相机即可，当然在框架预制物体中就已经提供了UI相机，只需要去查找即可。
 由于KGUI使用比较简单，在这里添加几幅图片即可。
 * * *
-* Button
+* Button按钮
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/kgui_button.jpg)
-* Backpack
+* Backpack背包
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/backpack.jpg)
-* Scrollbar
+* Scrollbar滚动条
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/scrollBar.jpg)
-* ScrollView
+* ScrollView滚动视图
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/scrollView.jpg)
-* Table
-https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/table.jpg
+* Table表格
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/table.jpg)
+* * *
 可以通过右键菜单直接创建相关KGUI控件。
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/right_kgui.jpg)
 
