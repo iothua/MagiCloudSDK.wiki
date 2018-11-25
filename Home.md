@@ -8,18 +8,19 @@ Events(事件)、Features(功能)、Interactive(距离交互)、Operates(操作)
 
 * * *
 
-## [[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#MInputHand)]
+## [MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#MInputHand)
 MInputHand是针对输入端的控制端每一个光标的关联，提供相关事件、属性、状态等。
+* * *
 **注意：该MInputHand不是说每一个鼠标中的左键、右键、滚轮等三个键的状态。 而是对外部设备输入端中一个“光标”一个MInputHand。 这里的光标可以理解成以屏幕坐标点为基准，比如鼠标在unity中就只有一个屏幕坐标，那么他就代表着只有一个MInputHand。比如Kinect有两只手，每一手都有握拳-释放以及相应的屏幕坐标，那么它应该有两个MInputHand。andorid五个手指，每一个手指都有它的状态、屏幕坐标等。那么它就应该有5个MInputHand。**
 
-## [Operate](magicloud-operate#框架操作端)
+## [Operate](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Operate)
 Operate是操作模块，根据输入端相关信息实例化MInputHand，根据MInputHand提供的相关数据状态、对物体、UI进行处理，并且发送出一些事件、以及提供一些外部的静态方法。
 
-## [KGUI](magicloud-kgui#框架gui集成kgui)
+## [KGUI](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.KGUI)
 KGUI是基于UGUI中的Image、Canvas、BoxCollider碰撞体进行二次封装与扩展，形成一套适合作者项目开发的KGUI插件，它采用的是射线Ray和屏幕坐标的方式，开发出Button(按钮)、Backpack(背包)、Table(表格)、Scrollbar(滚动条)、ScrollView(滚动视图)、Toggle(开关)、Dropdown(下拉框)、Label(物体标签)等控件。
 ![KGUI控件](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/kgui_control.jpg)
 
-## [MBehaviour](magicloud-core-mbehaviour#mbehaviour时间周期)
+## [MBehaviour](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MBehaviour)
 MBehaviour是根据在实际项目开发中，很多时候unity自带的Awake、OnEnable、Start等时间执行顺序，并不按照标准的进行，在有些时候会有些混乱，基于这个需求，框架提供MBehaviour时间轴模式，内部集成Awake、OnEnable、Start等初始化方法，保证所有物体之间的初始化方法，严格按照执行顺序进行。
 
 ```cs
@@ -46,17 +47,17 @@ behaviour.OnStart(()=>{
 MBehaviourController.AddBehaviour(behaviour);
 ```
 
-## [Events](magicloud-core-events#events静态)
+## [Events](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.Events#Events静态)
 Event相关事件是基于摄像机camera以及输入端坐标点在unity中发出一条射线，然后根据这条射线对unity中的gameObject进行相关的操作，在这个过程中延伸出很多事件，比如物体抓取、摄像机缩放、围绕物体旋转、物体的移动距离交互、物体的标签相关UI等。
-##  [Features](magicloud-features#框架功能集成)
+##  [Features](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features)
 Features模块基于项目开发中，一些常用的功能的集成端，比如物体之间交互虚影、高亮、标签、限制移动等功能，在框架中有一个功能控制端脚本，只需要在编辑器上配置好，即可方便使用。
 ![featureObjectController](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/featureObjectController.jpg)
-##  [Interactive](magicloud-interactive#距离交互)
+##  [Interactives](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Interactive)
 Interactive模块是距离交互模块，物体与物体之间的距离检测，并且执行相应的通知。
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/distanceIntecation.jpg)
 针对仪器Equipment交互的距离检测InteractionEquipment是基于DistanceInteraction扩展而来。
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/interactionEquipment.jpg)
-## [Equipment](magicloud-equipments#仪器端)
+## [Equipment仪器](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features#%E4%BB%AA%E5%99%A8%E7%AB%AFequipmentbase)
 Equipment模块，该框架适合实验类项目开发，每个实验器材其实都是一个仪器，仪器与仪器之间可进行交互处理，Equipment模块基于Interactive距离模块，进行衍生。集成了相关距离交互后的仪器信息通知、以及公用属性等。
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/equipmentBase.png)
 
