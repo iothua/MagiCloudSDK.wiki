@@ -4,17 +4,21 @@ KGUI是基于UGUI中的Image、Canvas、BoxCollider碰撞体进行二次封装�
 KGUI使用需要满足以下几个条件：
 * 添加“button” Tag。
 * 直接使用框架预制物体
-![Xnip2018-11-25_14-50-12]($resource/Xnip2018-11-25_14-50-12.jpg)
-![Xnip2018-11-25_14-48-35]($resource/Xnip2018-11-25_14-48-35.jpg)
-
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/uicamera.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/kgui_canvas.jpg)
 只需要给Canvas绑定相机即可，当然在框架预制物体中就已经提供了UI相机，只需要去查找即可。
 由于KGUI使用比较简单，在这里添加几幅图片即可。
-![Xnip2018-11-25_14-43-34]($resource/Xnip2018-11-25_14-43-34.jpg)
-![backpack]($resource/backpack.jpg)
-![scrollBar]($resource/scrollBar.jpg)
-![scrollView]($resource/scrollView.jpg)
-![table]($resource/table.jpg)
-
+* * *
+* Button
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/kgui_button.jpg)
+* Backpack
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/backpack.jpg)
+* Scrollbar
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/scrollBar.jpg)
+* ScrollView
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/scrollView.jpg)
+* Table
+https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/table.jpg
 可以通过右键菜单直接创建相关KGUI控件。
-![right_kgui]($resource/right_kgui.jpg)
+![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/kgui/right_kgui.jpg)
 
