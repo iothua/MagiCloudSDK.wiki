@@ -1,3 +1,20 @@
+
+目录
+=================
+
+   * [简介](#简介)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#MInputHand">MInputHand</a>](#minputhand)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Operate">Operate</a>](#operate)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.KGUI">KGUI</a>](#kgui)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MBehaviour">MBehaviour</a>](#mbehaviour)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.Events#Events静态">Events</a>](#events)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features">Features</a>](#features)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Interactive">Interactives</a>](#interactives)
+      * [<a href="https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features#仪器端equipmentbase">Equipment仪器</a>](#equipment仪器)
+   * [框架思路介绍](#框架思路介绍)
+   * [API](#api)
+   * [API目录](#api目录)
+
 # 简介
 MFrameworkCore是作者根据多年的开发项目经验、结合Kinect的操作方式以及实际项目开发情况，随着现在VR设备、鼠标/触摸、android、Kinect等平台的频繁使用，在开发项目过程中，更多的希望开发一次项目，那么可以很方便的适配所有的平台，其中适配一般有输入端、UI、物体等，适合**做实验类**项目。
 
