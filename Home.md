@@ -132,3 +132,7 @@ API目录
   * [MInputHand手](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)
   * [IHandUI 手具体实现接口](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)
   * [IHandController 输入端控制接口](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#ihandcontroller)
+* [MagiCloud.Features](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Features)
+* [MagiCloud.Interactive](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Interactive)
+* [MagiCloud.KGUI](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.KGUI)
+* [MagiCloud.Operate](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Operate)
