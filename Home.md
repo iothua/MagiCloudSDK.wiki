@@ -1,9 +1,9 @@
 # 简介
-MFrameworkCore是根据作者根据多年的开发项目经验、结合Kinect的操作方式以及实际项目开发情况，随着现在VR设备、鼠标/触摸、android、Kinect等平台的频繁使用，在开发项目过程中，更多的希望开发一次项目，那么可以很方便的适配所有的平台，其中适配一般有输入端、UI、物体等，适合**做实验类**项目。
+MFrameworkCore是作者根据多年的开发项目经验、结合Kinect的操作方式以及实际项目开发情况，随着现在VR设备、鼠标/触摸、android、Kinect等平台的频繁使用，在开发项目过程中，更多的希望开发一次项目，那么可以很方便的适配所有的平台，其中适配一般有输入端、UI、物体等，适合**做实验类**项目。
 
 * * *
 
-MFrameworkCore基于以上核心需求，采用最原始的方式**发射线**和**屏幕坐标**，对Unity的UGUI和Input进行了扩展，从而将输入端和UI彻底分离出来，去实现各个项目常用的项目需求。内部集成InputHand(输入端)、KGUI、MBehaviour(时间轴)
+MFrameworkCore基于以上核心需求，采用最原始的方式**发射线**和**屏幕坐标**，对Unity的UGUI和Input进行了扩展，从而将输入端和UI彻底分离出来，去实现各个项目常用的项目需求。内部集成InputHand(输入端)、KGUI、MBehaviour(时间周期)
 Events(事件)、Features(功能)、Interactive(距离交互)、Operates(操作)、仪器(Equipments)。
 
 * * *
@@ -16,7 +16,7 @@ Operate是操作模块，根据输入端相关信息实例化MInputHand，根据
 KGUI是基于UGUI中的Image、Canvas、BoxCollider碰撞体进行二次封装与扩展，形成一套适合作者项目开发的KGUI插件，它采用的是射线Ray和屏幕坐标的方式，开发出Button(按钮)、Backpack(背包)、Table(表格)、Scrollbar(滚动条)、ScrollView(滚动视图)、Toggle(开关)、Dropdown(下拉框)、Label(物体标签)等控件。
 ![Xnip2018-11-25_10-04-24]($resource/Xnip2018-11-25_10-04-24.jpg)
 
-## [MBehaviour](magicloud-core-mbehaviour#mbehaviour时间轴)
+## [MBehaviour](magicloud-core-mbehaviour#mbehaviour时间周期)
 MBehaviour是根据在实际项目开发中，很多时候unity自带的Awake、OnEnable、Start等时间执行顺序，并不按照标准的进行，在有些时候会有些混乱，基于这个需求，框架提供MBehaviour时间轴模式，内部集成Awake、OnEnable、Start等初始化方法，保证所有物体之间的初始化方法，严格按照执行顺序进行。
 
 ```cs
@@ -56,6 +56,9 @@ Interactive模块是距离交互模块，物体与物体之间的距离检测，
 ## [Equipment](magicloud-equipments#仪器端)
 Equipment模块，该框架适合实验类项目开发，每个实验器材其实都是一个仪器，仪器与仪器之间可进行交互处理，Equipment模块基于Interactive距离模块，进行衍生。集成了相关距离交互后的仪器信息通知、以及公用属性等。
 ![035AD981-9C98-4DCE-90CB-3047F6E34456]($resource/035AD981-9C98-4DCE-90CB-3047F6E34456.png)
+
+* * *
+
 # 框架思路介绍
 在框架中需要注意到的三个比较核心的类MInputHand、MOperate、Controller(各个设备的输入端)，比如鼠标为(MouseControll)、KinectController(Kinect输入端不开源)、AndroidController(开发中)。
 该框架最初是为Kinect设备而研发的，在Kinect设备中，人有两个手，每一手在unity中又有世界坐标、屏幕坐标、手势的握拳、手势释放等动作。基于对Kinect的日渐熟悉，慢慢的发现其实鼠标本质上就是一只手，鼠标有一个屏幕坐标点然后在根据不同的按键结合点延伸出一些其他的操作，Android的触点操作本质上就是五个手指点的相互之间操作。
