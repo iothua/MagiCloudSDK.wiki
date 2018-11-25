@@ -4,7 +4,6 @@
 
    * [简介](#简介)
    * [框架思路介绍](#框架思路介绍)
-   * [API](#api)
    * [API目录](#api目录)
 
 # 简介
@@ -84,8 +83,6 @@ Equipment模块，该框架适合实验类项目开发，每个实验器材其�
 
 如果我们开发一个项目，单纯的去用每一个平台最初的事件和相关方法的话，那么在兼容其他平台就会出现很多的问题。所以MFrameworkCore应运而生，MFrameworkCore提供一套属于自己的全部事件，所有的物体操作、摄像机操作、UI操作都基于它而来。 MFrameworkCore在去做兼容不同的平台做处理。从而保证项目在PC端测试开发后，只需要选择VR平台或者Kinect平台绑定相关的SDK事件，即可无缝衔接，最快速的去测试兼容。
 ![](https://github.com/iothua/MFrameworkCore/blob/develop/WikiPng/%E7%BB%93%E6%9E%84%E5%9B%BE.jpg)
-# API
-
 
 API目录
 =================
