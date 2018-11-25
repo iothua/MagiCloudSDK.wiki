@@ -203,7 +203,7 @@ public Vector3Handler(ExecutionPriority priority, Action<Vector3> action)
 
 # Events基础
 
-下面一些事件，根据[Handler](handlers#handlers)事件结构类，进行事件结构类进行集合存储、以及执行相应的事件方法。每一个事件都有`AddListener()`、`IsHandler()`、`RemoveListener()`、`RemoveListenerAll()`、`SendListener()`等相关方法。
+下面一些事件，根据[Handler](#handlers)事件结构类，进行事件结构类进行集合存储、以及执行相应的事件方法。每一个事件都有`AddListener()`、`IsHandler()`、`RemoveListener()`、`RemoveListenerAll()`、`SendListener()`等相关方法。
 ## EventFloat
 对`float`参数事件的处理。
 ## EventInt
@@ -226,41 +226,41 @@ public Vector3Handler(ExecutionPriority priority, Action<Vector3> action)
 # Events静态
 Events静态事件是根据对Events基础类，进行了静态封装，从而提供外部使用。静态方法也是与Events基础方法进行绑定的。每一个事件都有`AddListener()`、`IsHandler()`、`RemoveListener()`、`RemoveListenerAll()`、`SendListener()`等方法。命名空间为**++MagiCloud.Core.Events++**。
 ## EventHandGrip
-该事件提供了对[MInputHand](magicloud-core-minput#minputhand)按下处理，当每一个外部输入设备执行按下操作时（比如鼠标光标左键执行按下操作时），会发送此事件。
+该事件提供了对[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)按下处理，当每一个外部输入设备执行按下操作时（比如鼠标光标左键执行按下操作时），会发送此事件。
 注册：`EventHandGrip.AddListener(OnButtonPressed, ExecutionPriority.High);`
 移除：`EventHandGrip.RemoveListener(OnButtonPressed);`
 ## EventHandIdle
-该事件提供了[MInputHand](magicloud-core-minput#minputhand)松开处理，每一个外部输入设备执行从按下操作松开时，会触发此事件（类似鼠标左键按下，抬起时，会触发此事件）。
+该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)松开处理，每一个外部输入设备执行从按下操作松开时，会触发此事件（类似鼠标左键按下，抬起时，会触发此事件）。
 
 注册：`EventHandIdle.AddListener(OnButtonRelease, ExecutionPriority.High);`
 移除：`EventHandIdle.RemoveListener(OnButtonRelease);`
 ## EventHandRay
-该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据该输入端的屏幕坐标以及物体相机，发射一条物体射线。
+该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)根据该输入端的屏幕坐标以及物体相机，发射一条物体射线。
 注册：`EventHandRay.AddListener(onRay);`
 移除：`EventHandRay.RemoveListener(onRay);`
 ## EventHandRays
-该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据绑定的输入端的屏幕坐标和两个相机，发射两条射线，从而通知此事件。一般这两条射线一条是UI、另一条是物体射线。
+该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)根据绑定的输入端的屏幕坐标和两个相机，发射两条射线，从而通知此事件。一般这两条射线一条是UI、另一条是物体射线。
 注册：`EventHandRays.AddListener(OnRays);`
 移除：`EventHandRays.RemoveListener(OnRays);`
 ## EventHandStart
-该事件提供了当[MInputHand](magicloud-core-minput#minputhand)启动时，会触发此事件。
+该事件提供了当[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)启动时，会触发此事件。
 注册：`EventHandStart.AddListener(onstart);`
 移除：`EventHandStart.RemoveListener(onstart);`
 ## EventHandStop
-该事件提供了当[MInputHand](magicloud-core-minput#minputhand)关闭时，会触发此事件。
+该事件提供了当[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)关闭时，会触发此事件。
 注册：`EventHandStop.AddListener(onstop);`
 移除：`EventHandStop.RemoveListener(onstop);`
 ## EventHandUIRay
-该事件提供了[MInputHand](magicloud-core-minput#minputhand)根据输入端屏幕坐标以及UI相机，发射一条UI相机。
+该事件提供了[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)根据输入端屏幕坐标以及UI相机，发射一条UI相机。
 注册：`EventHandUIRay.AddListener(onRay);`
 移除：`EventHandUIRay.RemoveListener(onRay);`
 ## EventCameraRotate
-该事件提供了根据根据不同的平台，一个[MInputHand](magicloud-core-minput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
+该事件提供了根据根据不同的平台，一个[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
 比如（鼠标右键按住，进行移动，从而实现“**旋转**”这个动作），比如Kinect单手握拳，进行移动时，判定此动作属于“旋转”。以上这些判定会触发此事件。当然这需要在输入控制端中进行事件的发送。
 注册：`EventCameraRotate.AddListener(onrotate);`
 移除：`EventCameraRotate.RemoveListener(onrotate);`
 ## EventCameraZoom
-该事件提供了根据不同的平台，一个[MInputHand](magicloud-core-minput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
+该事件提供了根据不同的平台，一个[MInputHand](https://github.com/iothua/MFrameworkCore/wiki/MagiCloud.Core.MInput#minputhand)或多个MInputHand执行了“旋转”这个动作时会触发此事件。
 比如（鼠标滚轮，从而实现“缩放”这个动作）、比如Kinect双手握拳，进行左右移动，判定此动作是否处于“缩放”操作，如果属于，则触发此“缩放”事件。
 注册：`EventCameraZoom.AddListener(onzoom);`
 移除：`EventCameraZoom.RemoveListener(onzoom);`
